@@ -329,3 +329,29 @@ input[type="checkbox"] {
   aspect-ratio: auto;
   padding: 0 18px;
 }
+.repository {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 15px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.repository::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url("/icons/github.svg") center / contain no-repeat;
+}
+.repository:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#install:not([hidden]) + .repository {
+  margin-top: 16px;
+}
