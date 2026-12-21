@@ -79,8 +79,59 @@ function change(n) {
   clock.update();
   render();
 }
-$("minus").onclick = () => change(state.bpm - 1);
-$("plus").onclick = () => change(state.bpm + 1);
+function bindTempoButton(button, step) {
+  let timer;
+  let pointer;
+  function adjust() {
+    const next = clamp(state.bpm + step, 40, 208);
+    if (next === state.bpm) return false;
+    change(next);
+    return true;
+  }
+  function cancel() {
+    clearTimeout(timer);
+    pointer = undefined;
+  }
+  button.onpointerdown = (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    // Commit a typed tempo before the first step changes the display.
+    $("bpm").blur();
+    cancel();
+    pointer = event.pointerId;
+    button.setPointerCapture(pointer);
+    const start = performance.now();
+    function repeat() {
+      if (adjust()) timer = setTimeout(repeat, performance.now() - start < 1200 ? 85 : 40);
+    }
+    if (adjust()) timer = setTimeout(repeat, 350);
+  };
+  button.onpointermove = (event) => {
+    if (event.pointerId !== pointer) return;
+    // Touch capture keeps delivering events even after a finger slides away.
+    const { left, right, top, bottom } = button.getBoundingClientRect();
+    if (
+      event.clientX < left ||
+      event.clientX > right ||
+      event.clientY < top ||
+      event.clientY > bottom
+    )
+      cancel();
+  };
+  button.onpointerup =
+    button.onpointercancel =
+    button.onlostpointercapture =
+      (event) => {
+        if (event.pointerId === pointer) cancel();
+      };
+  window.addEventListener("blur", cancel);
+  document.addEventListener("visibilitychange", cancel);
+  // Pointer presses already stepped on contact. Keep native keyboard and assistive clicks.
+  button.onclick = (event) => {
+    if (event.detail === 0) adjust();
+  };
+}
+bindTempoButton($("minus"), -1);
+bindTempoButton($("plus"), 1);
 $("bpm").oninput = (e) => {
   e.target.style.width = Math.max(2, e.target.value.length) + "ch";
 };

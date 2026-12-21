@@ -6,7 +6,7 @@ A mechanical metronome for phone and desktop browsers. The walnut case, brass we
 
 - Tap the case or Start, or pull the arm sideways and release. Catch the swinging arm to stop it.
 - Slide the weight up for slower tempos and down for faster ones. Turn off snapping in Settings to reach every BPM from 40 to 208.
-- Type a tempo, use the plus and minus buttons, or use the up and down arrow keys. Space toggles playback when the instrument has focus.
+- Tap + or − for one BPM, or hold to adjust faster. You can also type a tempo or use the up and down arrow keys. Space toggles playback when the instrument has focus.
 - Use the winding key or Settings to choose accents. Custom patterns support up to 12 beats.
 
 Choose System, Light or Dark under Settings → Appearance. Landscape places the tempo beside the instrument.
