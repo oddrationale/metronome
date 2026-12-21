@@ -1,44 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, user-scalable=no"
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f1e9" />
     <title>Metronome</title>
-    <meta
-      name="description"
-      content="A digital metronome web app that recreates the experience of a mechanical pyramidal metronome"
-    />
-    <meta name="theme-color" content="#673ab7" />
-    <link rel="manifest" href="./manifest.json" />
-
-    <!-- Favicon -->
-    <link
-      rel="icon"
-      type="image/png"
-      href="./public/icons/favicon-96x96.png"
-      sizes="96x96"
-    />
-    <link rel="icon" type="image/svg+xml" href="./public/icons/favicon.svg" />
-    <link rel="shortcut icon" href="./public/icons/favicon.ico" />
-
-    <!-- iOS Support -->
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Metronome" />
-    <link rel="apple-touch-icon" href="./public/icons/apple-touch-icon.png" />
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="./src/styles/themes.css" />
-    <link rel="stylesheet" href="./src/styles/main.css" />
-    <link rel="stylesheet" href="./src/styles/animations.css" />
-
-    <!-- Main Script -->
-    <script type="module" src="./src/main.js"></script>
+    <link rel="icon" href="/icons/mark.svg" />
+    <link rel="apple-touch-icon" href="/icons/180.png" />
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
-
-  <body></body>
+  <body>
+    <header>
+      <h1>
+        <svg viewBox="0 0 32 32">
+          <path d="M3 28h23L18 4h-7zM6 23h18M14 23L28 5" />
+          <path stroke-width="5" d="m22 9 5 4" /></svg
+        >Metronome
+      </h1>
+      <button id="mute" aria-label="Mute" title="Mute">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3z" />
+          <path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14" />
+          <path id="cross" d="m16 10 5 5m0-5-5 5" />
+        </svg>
+      </button>
+      <button id="settings" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 7h4m5 0h9M3 17h10m5 0h3" />
+          <circle cx="9.5" cy="7" r="2.5" />
+          <circle cx="15.5" cy="17" r="2.5" />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <div class="scene">
+        <svg
+          id="instrument"
+          viewBox="0 0 420 600"
+          role="button"
+          tabindex="0"
+          aria-label="Play or stop. Drag the weight vertically to set tempo or pull the arm sideways to start."
+        ></svg>
+      </div>
+    </main>
+    <footer>
+      <div class="tempo">
+        <button id="minus" aria-label="Decrease tempo">−</button>
+        <div>
+          <label
+            ><input
+              aria-label="Tempo in beats per minute"
+              id="bpm"
+              inputmode="numeric"
+              maxlength="3"
+              size="3"
+            />
+            BPM</label
+          >
+          <div id="marking"></div>
+        </div>
+        <button id="plus" aria-label="Increase tempo">+</button>
+      </div>
+      <div class="transport">
+        <button id="play">
+          <svg viewBox="0 0 24 24"><path id="symbol" fill="currentColor" d="M6 4v16l14-8Z" /></svg
+          ><span>Start</span>
+        </button>
+        <button id="meter" aria-label="Bell pattern">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 17c4-4 0-12 8-12s4 8 8 12zM10 20q2 2 4 0M12 3v2" /></svg
+          ><span>4/4</span>
+        </button>
+      </div>
+    </footer>
+    <dialog id="panel">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2>Settings</h2>
+      <label>Volume<input id="volume" type="range" min="0" max="100" /></label>
+      <label
+        >Bell pattern<select id="pattern">
+          <option value="0">Off</option>
+          <option>2/4</option>
+          <option>3/4</option>
+          <option>4/4</option>
+          <option>6/8</option>
+          <option>Custom</option>
+        </select></label
+      >
+      <div id="custom" hidden>
+        <label>Beats per bar<input id="count" type="number" min="1" max="12" /></label>
+        <p>Tap beats to ring the bell.</p>
+        <div id="accents"></div>
+      </div>
+      <label>Snap weight to markings<input type="checkbox" id="snap" /></label>
+      <p>
+        Slide the brass weight to change tempo. Pull the pendulum sideways and release to start. Tap
+        the case to stop.
+      </p>
+      <button id="install" hidden>Install metronome</button>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
