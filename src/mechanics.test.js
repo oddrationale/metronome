@@ -22,12 +22,14 @@ test("tempo edits preserve phase and replace queued ticks", () => {
   const start = vi.fn(),
     stop = vi.fn();
   clock.ctx = { currentTime: 0, createBufferSource: () => ({ start, stop, connect() {} }) };
-  clock.sounds = [];
+  clock.tick = {};
   try {
     clock.start(0);
     clock.ctx.currentTime = 0.425;
     clock.schedule();
     expect(start).toHaveBeenLastCalledWith(0.525);
+    expect(clock.pending.get(0).sources[0].buffer).toBe(clock.tick);
+    expect(clock.pending.get(1).sources[0].buffer).toBe(clock.tick);
     settings.bpm = 60;
     clock.update();
     expect(stop).toHaveBeenCalledTimes(1);
@@ -42,7 +44,7 @@ test("tempo edits preserve phase and replace queued ticks", () => {
     clock.stop();
   }
 });
-test("both teeth and bell produce finite decaying signals", () => {
+test("tick and optional bell produce finite decaying signals", () => {
   const ctx = {
     sampleRate: 48000,
     createBuffer: (_, n) => {
@@ -50,8 +52,8 @@ test("both teeth and bell produce finite decaying signals", () => {
       return { getChannelData: () => data };
     },
   };
-  for (const id of [0, 1, 2]) {
-    const data = strike(ctx, id).getChannelData(0);
+  for (const bell of [false, true]) {
+    const data = strike(ctx, bell).getChannelData(0);
     expect(data.every(Number.isFinite)).toBe(true);
     expect(data.some((x) => Math.abs(x) > 0.2)).toBe(true);
     expect(data.slice(-100).every((x) => Math.abs(x) < 0.03)).toBe(true);

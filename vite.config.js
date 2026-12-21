@@ -11,8 +11,8 @@ export default defineConfig({
         name: "Metronome",
         short_name: "Metronome",
         display: "standalone",
-        theme_color: "#f5f1e9",
-        background_color: "#f5f1e9",
+        theme_color: "#b0c4b5",
+        background_color: "#b0c4b5",
         icons: [192, 512].map((size) => ({
           src: "icons/" + size + ".png",
           sizes: size + "x" + size,

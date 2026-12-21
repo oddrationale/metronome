@@ -10,7 +10,7 @@ A 25 ms timer queues strikes up to 140 ms ahead. Tempo changes preserve fraction
 
 A static SVG case uses a procedurally generated walnut veneer. Only the arm rotation changes during playback. The weight travels along the arm using a scale interpolated between 39 traditional markings. Screen coordinates are transformed into SVG coordinates for dragging.
 
-Each click combines a noise impulse, damped modes, and a delayed secondary impact. Alternating clicks differ slightly in pitch. The bell adds longer-lived partials on selected beats. Simple meters accent beat one and 6/8 accents beats one and four.
+Vite embeds a mono WAV in the app bundle. The first playback decodes it once, with a synthesized fallback if decoding fails. Every beat plays the same buffer at its original pitch, independent of swing direction. The optional bell adds longer-lived partials on selected beats. Simple meters accent beat one and 6/8 accents beats one and four.
 
 ## Storage and offline use
 

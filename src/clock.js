@@ -1,7 +1,13 @@
-// An impact excites several short-lived wooden modes, followed by the pawl
-// landing. Alternate escapement teeth have slightly different resonances.
-export function strike(ctx, side) {
-  const bell = side === 2;
+import tickUrl from "./tick.wav?inline";
+
+// Vite embeds the short WAV in the precached app bundle.
+async function decodeTick(ctx) {
+  const response = await fetch(tickUrl);
+  return ctx.decodeAudioData(await response.arrayBuffer());
+}
+
+// Synthesize the optional bell and a fallback if WAV decoding fails.
+export function strike(ctx, bell = false) {
   const buffer = ctx.createBuffer(
     1,
     Math.ceil(ctx.sampleRate * (bell ? 1.3 : 0.12)),
@@ -26,10 +32,8 @@ export function strike(ctx, side) {
     const t = i / ctx.sampleRate;
     let value = 0;
     for (const [hz, amp, decay] of modes) {
-      const w = 2 * Math.PI * hz * (side === 1 ? 1.055 : 1);
+      const w = 2 * Math.PI * hz;
       value += amp * Math.sin(w * t) * Math.exp(-t / decay);
-      if (!bell && t > 0.009)
-        value += 0.28 * amp * Math.sin(w * (t - 0.009) * 1.34) * Math.exp(-(t - 0.009) / decay);
     }
     if (!bell) value += (Math.random() - 0.5) * 1.3 * Math.exp(-t / 0.002);
     data[i] = Math.tanh(value * 1.6);
@@ -53,9 +57,14 @@ export class Clock {
       this.gain = this.ctx.createGain();
       this.gain.connect(this.ctx.destination);
       this.volume();
-      this.sounds = [0, 1, 2].map((side) => strike(this.ctx, side));
+      this.tickReady = decodeTick(this.ctx)
+        .catch(() => strike(this.ctx))
+        .then((buffer) => {
+          this.tick = buffer;
+        });
+      this.bell = strike(this.ctx, true);
     }
-    return this.ctx.resume();
+    return Promise.all([this.ctx.resume(), this.tickReady]);
   }
   volume() {
     if (this.ctx)
@@ -84,11 +93,11 @@ export class Clock {
     while (this.next <= this.phase(now + 0.14)) {
       const beat = this.next++;
       const time = this.origin + beat * this.period;
-      const ids = [beat % 2];
-      if (accented(this.settings.pattern, beat, this.settings.accents)) ids.push(2);
-      const sources = ids.map((id) => {
+      const buffers = [this.tick];
+      if (accented(this.settings.pattern, beat, this.settings.accents)) buffers.push(this.bell);
+      const sources = buffers.map((buffer) => {
         const source = this.ctx.createBufferSource();
-        source.buffer = this.sounds[id];
+        source.buffer = buffer;
         source.connect(this.gain);
         source.start(time);
         return source;

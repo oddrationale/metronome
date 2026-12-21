@@ -5,8 +5,9 @@ import { position, tempo, clamp, marking } from "./scale";
 const $ = (id) => document.getElementById(id);
 const state = {
   bpm: 96,
+  theme: "system",
   volume: 80,
-  pattern: "4/4",
+  pattern: "0",
   accents: [true, false, false, false],
   snap: true,
   muted: false,
@@ -15,6 +16,24 @@ const key = "metronome-v2";
 try {
   Object.assign(state, JSON.parse(localStorage.getItem(key)));
 } catch {}
+const darkMode = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme() {
+  const dark = state.theme === "system" ? darkMode.matches : state.theme === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(
+    document.documentElement,
+  )
+    .getPropertyValue("--ground")
+    .trim();
+}
+darkMode.addEventListener("change", applyTheme);
+applyTheme();
+$("theme").value = state.theme;
+$("theme").onchange = (event) => {
+  state.theme = event.target.value;
+  applyTheme();
+  render();
+};
 const clock = new Clock(state);
 const svg = $("instrument");
 svg.innerHTML = instrument();
@@ -27,7 +46,7 @@ function render() {
   $("bpm").style.width = String(state.bpm).length + "ch";
   $("marking").textContent = marking(state.bpm);
   $("pattern").value = state.pattern;
-  $("meter").querySelector("span").textContent = state.pattern === "0" ? "Off" : state.pattern;
+
   $("custom").hidden = state.pattern !== "Custom";
   $("volume").value = state.volume;
   $("mute").classList.toggle("quiet", state.muted);
@@ -62,6 +81,9 @@ function change(n) {
 }
 $("minus").onclick = () => change(state.bpm - 1);
 $("plus").onclick = () => change(state.bpm + 1);
+$("bpm").oninput = (e) => {
+  e.target.style.width = Math.max(2, e.target.value.length) + "ch";
+};
 $("bpm").onfocus = (e) => e.target.select();
 $("bpm").onblur = (e) => change(Number(e.target.value) || state.bpm);
 $("bpm").onkeydown = (e) => {
@@ -93,10 +115,7 @@ $("count").onchange = (e) => {
   render();
 };
 $("settings").onclick = () => $("panel").showModal();
-$("meter").onclick = () => {
-  $("panel").showModal();
-  $("pattern").focus();
-};
+
 $("panel").onclick = (e) => {
   const { left, right, top, bottom } = $("panel").getBoundingClientRect();
   if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom)
@@ -127,7 +146,7 @@ function animate() {
   frame = requestAnimationFrame(animate);
 }
 function transport(active) {
-  $("play").querySelector("span").textContent = active ? "Stop" : "Start";
+  $("play").setAttribute("aria-label", active ? "Stop" : "Start");
   $("symbol").setAttribute("d", active ? "M5 5H19V19H5Z" : "M6 4v16l14-8Z");
 }
 let wake;
@@ -204,7 +223,8 @@ function point(e) {
 svg.onpointerdown = (e) => {
   if (drag || e.button !== 0 || !e.isPrimary) return;
   if (e.target.closest("#winder")) {
-    $("meter").click();
+    $("panel").showModal();
+    $("pattern").focus();
     return;
   }
   cancelAnimationFrame(frame);
