@@ -1,6 +1,6 @@
 import { test, expect, vi } from "vite-plus/test";
-import { tempo, position, slots } from "./scale";
-import { Clock, accented, strike } from "./clock";
+import { tempo, position, slots } from "../src/scale";
+import { Clock, accented, strike } from "../src/clock";
 
 test("the weight covers every integer tempo and each engraved stop", () => {
   for (let bpm = 40; bpm <= 208; bpm++) expect(tempo(position(bpm), false)).toBe(bpm);

@@ -34,3 +34,7 @@ run = "vp run build"
 [tasks.preview]
 description = "Serve the production build locally"
 run = "vp run preview"
+
+[tasks.coverage]
+description = "Run tests with per-file coverage checks"
+run = "vp run coverage"

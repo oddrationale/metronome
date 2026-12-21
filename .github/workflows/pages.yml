@@ -14,7 +14,7 @@ jobs:
       - uses: jdx/mise-action@v5
       - run: mise run setup
       - run: mise run check
-      - run: mise run test
+      - run: mise run coverage
       - run: mise run build
         env:
           PAGES_BASE: /${{ github.event.repository.name }}/

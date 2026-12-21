@@ -1,15 +1,22 @@
 {
   "name": "metronome",
   "private": true,
+  "description": "An offline mechanical metronome for practice in the browser.",
+  "homepage": "https://oddrationale.com/metronome/",
+  "license": "MIT",
+  "repository": "github:oddrationale/metronome",
   "type": "module",
   "scripts": {
     "dev": "vp dev",
     "build": "vp build",
     "preview": "vp preview",
     "test": "vp test run",
+    "coverage": "vp test run --coverage",
     "check": "vp check"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "5.1.2",
+    "happy-dom": "^21.0.4",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
     "vite-plugin-pwa": "2.0.0",
     "vite-plus": "1.11.1"

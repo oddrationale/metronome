@@ -1,36 +1,7 @@
 import { slots, position } from "./scale";
 
-// Generate a fixed, close-grained walnut veneer once, outside the animation loop.
-function veneer() {
-  const c = document.createElement("canvas");
-  c.width = 840;
-  c.height = 1200;
-  const ctx = c.getContext("2d");
-  const data = ctx.createImageData(c.width, c.height);
-  let seed = 81;
-  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const { sin, cos } = Math;
-  const fibers = Array.from({ length: 1400 }, () => random() * 20 - 10);
-  for (let y = 0; y < c.height; y++)
-    for (let x = 0; x < c.width; x++) {
-      const u =
-        x + 80 + 21 * sin(y / 185 + x / 105) + 7 * cos(y / 102 + x / 46) + 2 * sin(y / 58 + x / 29);
-      const ring = sin(u * 0.19 + 2 * sin(u * 0.067) + 1.7 * cos(y / 197 + u * 0.032));
-      const shade =
-        12 * sin(u * 0.046) +
-        5 * sin(u * 0.41) -
-        19 * ring ** 12 +
-        fibers[Math.floor(u)] +
-        16 * random() -
-        8;
-      data.data.set(
-        [130 + shade, 61 + shade * 0.76, 32 + shade * 0.48, 255],
-        (y * c.width + x) * 4,
-      );
-    }
-  ctx.putImageData(data, 0, 0);
-  return c.toDataURL();
-}
+import veneer from "./walnut.webp";
+
 function gradient(id, colors, vertical = false) {
   return `<linearGradient id="${id}" ${vertical ? 'x2="0" y2="1"' : ""}>${colors
     .split(" ")
@@ -42,7 +13,7 @@ function screw(x, y, r) {
 }
 export function instrument() {
   return `<defs>
-<pattern id="wood" width="420" height="600" patternUnits="userSpaceOnUse"><image href="${veneer()}" width="420" height="600"/></pattern>
+<pattern id="wood" width="420" height="600" patternUnits="userSpaceOnUse"><image fetchpriority="high" href="${veneer}" width="420" height="600"/></pattern>
 ${gradient("brass", "573613 b07631 fbe8a3 ffffdf e4b45f ad702d fddc8e 6a4019")}
 ${gradient("edge", "341306 ca7641 6e270c 331506 511e0a be6531 381204", true)}
 ${gradient("metal", "201812 997344 fffbdc dbb36c 624320")}
@@ -65,7 +36,7 @@ ${gradient("bevel", "f3c285 964d22 441d0b 1d0e06", true)}
 <path d="M162 39H258L331 465H89Z" fill="#331608" stroke="#c27c47" stroke-width="2"/>
 <path d="M165 42H255L326 461H94Z" fill="url(#face)" stroke="url(#brass)" stroke-width="2"/>
 <path d="M169 47H251L320 456H100Z" fill="none" stroke="#98713c"/>
-<g fill="#f5d99a" font-family="Georgia,serif" font-size="14" text-anchor="middle">
+<g aria-hidden="true" fill="#f5d99a" font-family="Georgia,serif" font-size="14" text-anchor="middle">
 ${slots
   .map((n, i) => {
     const side = i % 2 ? 1 : -1;

@@ -1,46 +1,38 @@
+[![Wooden metronome with a swinging brass pendulum](docs/header.png)](https://oddrationale.com/metronome/)
+
 # Metronome
 
-A mechanical metronome for phone and desktop browsers. The walnut case, brass weight, and pendulum are drawn locally. Web Audio repeats a single recorded strike from a wooden Wittner metronome. The sample ships with the app and plays offline. The optional accent bell is off by default.
+A simple, mechanical metronome for your browser.
 
-## Playing
+**[Open Metronome](https://oddrationale.com/metronome/)**
 
-- Tap the case or Start, or pull the arm sideways and release. Catch the swinging arm to stop it.
-- Slide the weight up for slower tempos and down for faster ones. Turn off snapping in Settings to reach every BPM from 40 to 208.
-- Tap + or − for one BPM, or hold to adjust faster. You can also type a tempo or use the up and down arrow keys. Space toggles playback when the instrument has focus.
-- Use the winding key or Settings to choose accents. Custom patterns support up to 12 beats.
+## Features
 
-Choose System, Light or Dark under Settings → Appearance. Landscape places the tempo beside the instrument.
+- 40–208 BPM with a swinging pendulum and a recorded wooden tick
+- Optional bell accents for 2/4, 3/4, 4/4, 6/8, or a custom pattern of up to 12 beats
+- Light and dark modes, saved settings, and offline playback
 
-## Installing
+## How to use
 
-Open the deployed site over HTTPS once and allow the service worker to finish installing. Use Install in Settings when offered, or your browser's install menu. On iPhone, use Safari's Share menu and choose Add to Home Screen. The app can then launch offline. Keep the app in the foreground for reliable timing.
+Tap the case to start or stop. You can also pull the pendulum sideways and let go.
 
-## Development
+Slide the brass weight up to slow down or down to speed up. By default, it snaps to the printed numbers. Turn off **Snap weight to markings** in Settings to slide through every BPM.
 
-Install [mise](https://mise.jdx.dev/) to manage Node.js 24, pnpm and Vite+. Local development and GitHub Actions use the same tools and tasks from `mise.toml`.
+Tap **+** or **−** to change the tempo by one BPM, hold to move faster, or tap the number to type a tempo. On a keyboard, use **↑** and **↓** to adjust the tempo and **Space** to start or stop with the instrument focused.
 
-```sh
-mise trust
-mise install
-mise run setup
-mise run dev
-```
+Tap the winding key to choose a bell pattern. Keep the app in the foreground during practice.
 
-Run `mise tasks` for the full list. To verify and preview the production app, run
+## Installation
 
-```sh
-mise run check
-mise run test
-mise run build
-mise run preview
-```
+Open [Metronome](https://oddrationale.com/metronome/) once while connected and let it finish loading.
 
-Service worker generation is enabled for production builds. To reproduce project Pages locally, set `PAGES_BASE=/metronome/` for both build and preview.
+- **iPhone or iPad** — Open in Safari, tap **Share**, then **Add to Home Screen**.
+- **Android or desktop** — Choose **Install metronome** in Settings when available, or use the install option in your browser menu.
 
-## Deployment
+Your tempo, sound and appearance preferences stay in this browser on this device.
 
-In GitHub Settings → Pages, set the deployment source to GitHub Actions. The Pages workflow checks pull requests and deploys successful builds from main under the repository name. The expected URL for this repository is https://oddrationale.com/metronome/.
+## Help and credits
 
-## Sound credit
+[Report a problem or suggest a feature](https://github.com/oddrationale/metronome/issues) · [Contribute](CONTRIBUTING.md) · [MIT license for the code](LICENSE)
 
-The tick is excerpted from [Wittner 100 BPM.mp3](https://freesound.org/people/digifishmusic/sounds/49109/) by digifishmusic on Freesound, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). One strike was isolated, converted to mono, trimmed, faded and normalized. The audio retains its CC BY 4.0 license.
+The tick comes from [Wittner 100 BPM.mp3](https://freesound.org/people/digifishmusic/sounds/49109/) by digifishmusic on Freesound. One strike was isolated, converted to mono, trimmed, faded and normalized. The recording remains licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -2,7 +2,14 @@ import { defineConfig } from "vite-plus";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
-  fmt: { ignorePatterns: [".github/instructions/**", ".github/copilot-instructions.md"] },
+  test: {
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.js"],
+      reporter: ["text", "html", "json"],
+      thresholds: { perFile: true, 100: true },
+    },
+  },
   base: process.env.PAGES_BASE || "/",
   plugins: [
     VitePWA({
@@ -21,7 +28,7 @@ export default defineConfig({
         })),
       },
       workbox: {
-        globPatterns: ["**/*.{html,js,css,svg,png,webmanifest}"],
+        globPatterns: ["**/*.{html,js,css,svg,png,webp,webmanifest}"],
         navigateFallback: "index.html",
       },
     }),
