@@ -130,13 +130,17 @@ button:active {
 }
 button:focus-visible,
 input:focus-visible,
-select:focus-visible,
-#instrument:focus-visible {
+select:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
-#instrument:focus-visible {
-  outline-offset: -6px;
+/* Trace the wooden case for keyboard focus instead of outlining the SVG viewport. */
+#instrument:focus {
+  outline: none;
+}
+#instrument:focus-visible .case-rim {
+  stroke: var(--ink);
+  stroke-width: 7;
 }
 [hidden],
 #cross,

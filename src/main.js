@@ -222,6 +222,7 @@ function point(e) {
 }
 svg.onpointerdown = (e) => {
   if (drag || e.button !== 0 || !e.isPrimary) return;
+  if (document.activeElement === svg) svg.blur();
   if (e.target.closest("#winder")) {
     $("panel").showModal();
     $("pattern").focus();

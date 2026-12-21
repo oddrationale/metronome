@@ -59,7 +59,7 @@ ${gradient("bevel", "f3c285 964d22 441d0b 1d0e06", true)}
 <path d="M378 495Q366 474 381 466Q400 463 390 487L386 498L391 512Q398 536 381 530Q367 524 378 501Z" stroke-width="1.5"/>
 <rect x="372" y="489" width="16" height="18" rx="4"/>
 </g>
-<use href="#case" fill="url(#wood)" stroke="#391708" stroke-width="3"/>
+<use class="case-rim" href="#case" fill="url(#wood)" stroke="#391708" stroke-width="3"/>
 <use href="#case" fill="url(#light)"/>
 <path d="M154 26L64 545M266 26L356 545" fill="none" stroke="#efb07e" opacity=".54" stroke-width="2"/>
 <path d="M162 39H258L331 465H89Z" fill="#331608" stroke="#c27c47" stroke-width="2"/>
@@ -72,7 +72,6 @@ ${slots
     return `<g transform="translate(210 ${position(n)})"><text x="${side * 26}" y="4.6">${n}</text><path d="M${side * 6} 0h${side * 8}" stroke="#ebc176"/></g>`;
   })
   .join("")}
-${["ANDANTE", "MODERATO", "ALLEGRO", "PRESTO"].map((name, i) => `<text transform="translate(${[155, 272, 142, 286][i]} ${238 + i * 49}) rotate(${i % 2 ? -81 : -99})" font-size="9" letter-spacing="1.3" >${name}</text>`).join("")}
 </g>
 <g fill="url(#edge)" stroke="#41200e">
 <rect x="146" y="12" width="128" height="19" rx="5"/>
