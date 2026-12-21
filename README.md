@@ -15,15 +15,22 @@ Open the deployed site over HTTPS once and allow the service worker to finish in
 
 ## Development
 
-Use Node.js 24 and pnpm 12.30.1. Vite+ is installed locally.
+Install [mise](https://mise.jdx.dev/) to manage Node.js 24, pnpm and Vite+. Local development and GitHub Actions use the same tools and tasks from `mise.toml`.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm run dev
-pnpm run check
-pnpm test
-pnpm run build
-pnpm run preview
+mise trust
+mise install
+mise run setup
+mise run dev
+```
+
+Run `mise tasks` for the full list. To verify and preview the production app, run
+
+```sh
+mise run check
+mise run test
+mise run build
+mise run preview
 ```
 
 Service worker generation is enabled for production builds. To reproduce project Pages locally, set `PAGES_BASE=/metronome/` for both build and preview.
